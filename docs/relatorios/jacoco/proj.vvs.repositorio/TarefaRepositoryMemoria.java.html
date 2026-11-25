@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TarefaRepositoryMemoria.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">todo</a> &gt; <a href="index.source.html" class="el_package">proj.vvs.repositorio</a> &gt; <span class="el_source">TarefaRepositoryMemoria.java</span></div><h1>TarefaRepositoryMemoria.java</h1><pre class="source lang-java linenums">package proj.vvs.repositorio;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+import jakarta.enterprise.context.ApplicationScoped;
+
+import proj.vvs.dominio.StatusTarefa;
+import proj.vvs.dominio.Tarefa;
+
+@ApplicationScoped
+<span class="fc" id="L16">public class TarefaRepositoryMemoria implements TarefaRepository {</span>
+
+<span class="fc" id="L18">    private final Map&lt;UUID, Tarefa&gt; tarefas = new LinkedHashMap&lt;&gt;();</span>
+
+    @Override
+    public synchronized void salvar(Tarefa tarefa) {
+<span class="fc" id="L22">        tarefas.put(tarefa.getId(), tarefa);</span>
+<span class="fc" id="L23">    }</span>
+
+    @Override
+    public synchronized Optional&lt;Tarefa&gt; buscarPorId(UUID id) {
+<span class="fc" id="L27">        return Optional.ofNullable(tarefas.get(id));</span>
+    }
+
+    @Override
+    public synchronized List&lt;Tarefa&gt; listar() {
+<span class="fc" id="L32">        return List.copyOf(tarefas.values());</span>
+    }
+
+    @Override
+    public synchronized List&lt;Tarefa&gt; listarPorStatus(StatusTarefa status) {
+<span class="fc" id="L37">        List&lt;Tarefa&gt; filtradas = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        for (Tarefa tarefa : tarefas.values()) {</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">            if (tarefa.getStatus() == status) {</span>
+<span class="fc" id="L40">                filtradas.add(tarefa);</span>
+            }
+<span class="fc" id="L42">        }</span>
+<span class="fc" id="L43">        return List.copyOf(filtradas);</span>
+    }
+
+    @Override
+    public synchronized void excluir(UUID id) {
+<span class="fc" id="L48">        tarefas.remove(id);</span>
+<span class="fc" id="L49">    }</span>
+
+    public synchronized void limpar() {
+<span class="fc" id="L52">        tarefas.clear();</span>
+<span class="fc" id="L53">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

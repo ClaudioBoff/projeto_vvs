@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TarefaResource.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">todo</a> &gt; <a href="index.source.html" class="el_package">proj.vvs.api</a> &gt; <span class="el_source">TarefaResource.java</span></div><h1>TarefaResource.java</h1><pre class="source lang-java linenums">package proj.vvs.api;
+
+import java.net.URI;
+import java.util.List;
+import java.util.UUID;
+
+import jakarta.inject.Inject;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+import proj.vvs.dominio.StatusTarefa;
+import proj.vvs.dominio.Tarefa;
+import proj.vvs.servico.TarefaService;
+
+@Path(&quot;/tarefas&quot;)
+@Produces(MediaType.APPLICATION_JSON)
+public class TarefaResource {
+
+    private final TarefaService service;
+
+    @Inject
+<span class="fc" id="L31">    public TarefaResource(TarefaService service) {</span>
+<span class="fc" id="L32">        this.service = service;</span>
+<span class="fc" id="L33">    }</span>
+
+    @POST
+    @Consumes(MediaType.APPLICATION_JSON)
+    public Response criar(TarefaRequest pedido) {
+<span class="fc" id="L38">        TarefaRequest dados = normalizar(pedido);</span>
+<span class="fc" id="L39">        Tarefa criada = service.criar(dados.titulo(), dados.descricao());</span>
+<span class="fc" id="L40">        URI local = URI.create(&quot;/tarefas/&quot; + criada.getId());</span>
+<span class="fc" id="L41">        return Response.created(local).entity(TarefaResponse.de(criada)).build();</span>
+    }
+
+    @GET
+    public List&lt;TarefaResponse&gt; listar(@QueryParam(&quot;status&quot;) String status) {
+<span class="fc" id="L46">        List&lt;Tarefa&gt; tarefas = selecionar(status);</span>
+<span class="fc" id="L47">        return tarefas.stream().map(TarefaResponse::de).toList();</span>
+    }
+
+    @GET
+    @Path(&quot;/{id}&quot;)
+    public TarefaResponse buscar(@PathParam(&quot;id&quot;) UUID id) {
+<span class="fc" id="L53">        return TarefaResponse.de(service.buscar(id));</span>
+    }
+
+    @PUT
+    @Path(&quot;/{id}&quot;)
+    @Consumes(MediaType.APPLICATION_JSON)
+    public TarefaResponse atualizar(@PathParam(&quot;id&quot;) UUID id, TarefaRequest pedido) {
+<span class="fc" id="L60">        TarefaRequest dados = normalizar(pedido);</span>
+<span class="fc" id="L61">        Tarefa atualizada = service.atualizar(id, dados.titulo(), dados.descricao());</span>
+<span class="fc" id="L62">        return TarefaResponse.de(atualizada);</span>
+    }
+
+    @POST
+    @Path(&quot;/{id}/concluir&quot;)
+    public TarefaResponse concluir(@PathParam(&quot;id&quot;) UUID id) {
+<span class="fc" id="L68">        return TarefaResponse.de(service.concluir(id));</span>
+    }
+
+    @DELETE
+    @Path(&quot;/{id}&quot;)
+    public Response excluir(@PathParam(&quot;id&quot;) UUID id) {
+<span class="fc" id="L74">        service.excluir(id);</span>
+<span class="fc" id="L75">        return Response.noContent().build();</span>
+    }
+
+    private List&lt;Tarefa&gt; selecionar(String status) {
+<span class="pc bpc" id="L79" title="1 of 4 branches missed.">        if (status == null || status.isBlank()) {</span>
+<span class="fc" id="L80">            return service.listar();</span>
+        }
+<span class="fc" id="L82">        return service.listarPorStatus(StatusTarefa.analisar(status));</span>
+    }
+
+    private TarefaRequest normalizar(TarefaRequest pedido) {
+<span class="fc bfc" id="L86" title="All 2 branches covered.">        if (pedido == null) {</span>
+<span class="fc" id="L87">            return new TarefaRequest(null, null);</span>
+        }
+<span class="fc" id="L89">        return pedido;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

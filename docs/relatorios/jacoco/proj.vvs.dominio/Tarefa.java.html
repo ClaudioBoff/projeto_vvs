@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tarefa.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">todo</a> &gt; <a href="index.source.html" class="el_package">proj.vvs.dominio</a> &gt; <span class="el_source">Tarefa.java</span></div><h1>Tarefa.java</h1><pre class="source lang-java linenums">package proj.vvs.dominio;
+
+import java.time.Instant;
+import java.util.UUID;
+
+public class Tarefa {
+
+    private final UUID id;
+    private String titulo;
+    private String descricao;
+    private StatusTarefa status;
+    private final Instant criadaEm;
+
+<span class="fc" id="L14">    private Tarefa(UUID id, String titulo, String descricao, StatusTarefa status, Instant criadaEm) {</span>
+<span class="fc" id="L15">        this.id = id;</span>
+<span class="fc" id="L16">        this.titulo = titulo;</span>
+<span class="fc" id="L17">        this.descricao = descricao;</span>
+<span class="fc" id="L18">        this.status = status;</span>
+<span class="fc" id="L19">        this.criadaEm = criadaEm;</span>
+<span class="fc" id="L20">    }</span>
+
+    public static Tarefa nova(UUID id, String titulo, String descricao, Instant criadaEm) {
+<span class="fc" id="L23">        return new Tarefa(id, titulo, descricao, StatusTarefa.PENDENTE, criadaEm);</span>
+    }
+
+    public void atualizar(String titulo, String descricao) {
+<span class="fc" id="L27">        this.titulo = titulo;</span>
+<span class="fc" id="L28">        this.descricao = descricao;</span>
+<span class="fc" id="L29">    }</span>
+
+    public void concluir() {
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (status == StatusTarefa.CONCLUIDA) {</span>
+<span class="fc" id="L33">            throw new TarefaJaConcluidaException(id);</span>
+        }
+<span class="fc" id="L35">        status = StatusTarefa.CONCLUIDA;</span>
+<span class="fc" id="L36">    }</span>
+
+    public UUID getId() {
+<span class="fc" id="L39">        return id;</span>
+    }
+
+    public String getTitulo() {
+<span class="fc" id="L43">        return titulo;</span>
+    }
+
+    public String getDescricao() {
+<span class="fc" id="L47">        return descricao;</span>
+    }
+
+    public StatusTarefa getStatus() {
+<span class="fc" id="L51">        return status;</span>
+    }
+
+    public Instant getCriadaEm() {
+<span class="fc" id="L55">        return criadaEm;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
